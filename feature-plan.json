@@ -1,0 +1,1 @@
+{"schema_version":1,"current_feature":"fs001","features":[{"id":"fs001","title":"FastAPI tensor-console skeleton","status":"done","acceptance":["FastAPI app runs without errors","GET /health returns 200","Project structure is valid"],"implementation":["app/main.py","app/config.py"],"tests":["tests/test_health.py"]}],"created":"2026-12-25"}
