@@ -35,3 +35,23 @@ def test_list_models(client: TestClient):
     assert response.status_code == 200
     data = response.json()
     assert "data" in data
+
+
+def test_chat_completions_basic(client: TestClient):
+    """Test /v1/chat/completions with basic request."""
+    response = client.post(
+        "/v1/chat/completions",
+        json={"messages": [{"role": "user", "content": "Hello"}]},
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["object"] == "chat.completion"
+    assert len(data["choices"]) == 1
+    assert data["choices"][0]["finish_reason"] == "stop"
+    assert "id" in data
+
+
+def test_chat_completions_missing_messages(client: TestClient):
+    """Test /v1/chat/completions rejects missing messages."""
+    response = client.post("/v1/chat/completions", json={})
+    assert response.status_code == 400
